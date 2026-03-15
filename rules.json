@@ -1,0 +1,74 @@
+{
+  "rules": [
+    {
+      "name": "LimitBreachRule",
+      "description": "Fires when a row's Net value exceeds its configured VaR Limit.",
+      "isActive": true,
+      "priority": 1,
+      "conditionFn": "IsLimitBreached",
+      "actionFn": "SetLimitBreached",
+      "actionParameters": {
+        "severity": "HIGH",
+        "message": "VaR limit breached: Net exceeds VaRLimit"
+      }
+    },
+    {
+      "name": "NegativeNetRule",
+      "description": "Fires when Net is negative (e.g. Macro Rates -111,859).",
+      "isActive": true,
+      "priority": 2,
+      "conditionFn": "IsNetNegative",
+      "actionFn": "SetNegativeNet",
+      "actionParameters": {
+        "severity": "MEDIUM",
+        "message": "Net value is negative — review required"
+      }
+    },
+    {
+      "name": "HighNetExposureRule",
+      "description": "Fires when Net exceeds 5,000,000 (e.g. Non-Linear Trading NY Option 5,151,649).",
+      "isActive": true,
+      "priority": 3,
+      "conditionFn": "IsNetAbove5M",
+      "actionFn": "EscalateSeverity",
+      "actionParameters": {
+        "severity": "HIGH",
+        "message": "Net exposure exceeds 5,000,000 threshold"
+      }
+    },
+    {
+      "name": "LargeNetRule",
+      "description": "Fires when Net exceeds 1,000,000 (informational — does not override higher severity).",
+      "isActive": true,
+      "priority": 4,
+      "conditionFn": "IsNetAbove1M",
+      "actionFn": "EscalateSeverity",
+      "actionParameters": {
+        "severity": "MEDIUM",
+        "message": "Net exposure exceeds 1,000,000"
+      }
+    },
+    {
+      "name": "NoVaRLimitRule",
+      "description": "Fires on leaf nodes that have no VaR limit configured.",
+      "isActive": true,
+      "priority": 5,
+      "conditionFn": "HasNoVaRLimit",
+      "actionFn": "AddInfo",
+      "actionParameters": {
+        "message": "No VaR limit configured for this node"
+      }
+    },
+    {
+      "name": "MaxNetInReportRule",
+      "description": "Fires on the single row with the highest Net across the whole report.",
+      "isActive": true,
+      "priority": 6,
+      "conditionFn": "IsMaxNetInReport",
+      "actionFn": "AddInfo",
+      "actionParameters": {
+        "message": "Highest Net exposure in this report"
+      }
+    }
+  ]
+}

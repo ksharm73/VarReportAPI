@@ -1,0 +1,95 @@
+{
+  "success": true,
+  "message": "VaR report generated successfully.",
+  "reportDate": "2025-12-05T00:00:00",
+  "revalType": "EOD",
+  "totalRows": 6,
+  "rulesApplied": 10,
+  "generatedAt": "2026-03-12T14:16:50Z",
+
+  "rows": [
+    {
+      "hierarchy": "VaR",
+      "net": 6854475.3944,
+      "vaRLimit": null,
+      "depth": 0,
+      "isSummary": true,
+      "isLimitBreached": null,
+      "hasNegativeNet": null,
+      "severity": "HIGH",
+      "ruleMessages": [
+        "Net exposure exceeds 5,000,000 threshold",
+        "Highest Net exposure in this report"
+      ]
+    },
+    {
+      "hierarchy": "HK Trading (HK)",
+      "net": 362766.6049,
+      "vaRLimit": null,
+      "depth": 2,
+      "isSummary": false,
+      "isLimitBreached": null,
+      "hasNegativeNet": null,
+      "severity": null,
+      "ruleMessages": [
+        "No VaR limit configured for this node"
+      ]
+    },
+    {
+      "hierarchy": "LN Trading (LN)",
+      "net": 1380205.0078,
+      "vaRLimit": null,
+      "depth": 2,
+      "isSummary": false,
+      "isLimitBreached": null,
+      "hasNegativeNet": null,
+      "severity": "MEDIUM",
+      "ruleMessages": [
+        "Net exposure exceeds 1,000,000",
+        "No VaR limit configured for this node"
+      ]
+    },
+    {
+      "hierarchy": "Linear Trading (LATAM)",
+      "net": 153499.2008,
+      "vaRLimit": null,
+      "depth": 2,
+      "isSummary": false,
+      "isLimitBreached": null,
+      "hasNegativeNet": null,
+      "severity": null,
+      "ruleMessages": [
+        "No VaR limit configured for this node"
+      ]
+    },
+    {
+      "hierarchy": "Linear Trading (NY Rates)",
+      "net": 2477674.711,
+      "vaRLimit": null,
+      "depth": 2,
+      "isSummary": false,
+      "isLimitBreached": null,
+      "hasNegativeNet": null,
+      "severity": "MEDIUM",
+      "ruleMessages": [
+        "Net exposure exceeds 1,000,000",
+        "No VaR limit configured for this node"
+      ]
+    },
+    {
+      "hierarchy": "Non-Linear Trading (NY Option)",
+      "net": 5151649.2715,
+      "vaRLimit": null,
+      "depth": 2,
+      "isSummary": false,
+      "isLimitBreached": null,
+      "hasNegativeNet": null,
+      "severity": "HIGH",
+      "ruleMessages": [
+        "Net exposure exceeds 5,000,000 threshold",
+        "Net exposure exceeds 1,000,000",
+        "No VaR limit configured for this node"
+      ]
+    }
+  ]
+}
